@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protokol Kontroly (Full Google)</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 15px; background: #f4f7f6; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h3 { background: #3498db; color: white; padding: 10px; border-radius: 5px; margin-top: 20px; }
+        .row { border-bottom: 1px solid #eee; padding: 10px 0; display: flex; flex-direction: column; }
+        .label-text { font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="date"], select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .photo-box { background: #f9f9f9; padding: 10px; border: 1px dashed #bbb; margin-top: 5px; border-radius: 6px; font-size: 0.9em; }
+        .btn-submit { background: #27ae60; color: white; padding: 20px; border: none; border-radius: 8px; width: 100%; font-size: 1.2em; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        .hidden { display: none; }
+        .radio-group { margin: 10px 0; }
+        .radio-group label { margin-right: 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Digitálny Protokol</h2>
+    <form id="protokolForm">
+        
+        <label class="label-text">Typ kontroly:</label>
+        <select name="VYBRANY_TYP" id="menu" required onchange="prepni()">
+            <option value="">-- Vyberte --</option>
+            <option value="BYT">Kontrola Bytu</option>
+            <option value="AUTO">Kontrola Vozidla</option>
+        </select>
+
+        <div style="margin-top:15px;">
+            <label class="label-text">Meno kontrolóra:</label>
+            <input type="text" name="Meno_Kontrolora" required>
+            <label class="label-text">Dátum:</label>
+            <input type="date" name="Datum" required>
+        </div>
+
+        <div id="blok_byt" class="hidden">
+            <h3>KONTROLA BYTU</h3>
+            <label>Adresa bytu:</label> <input type="text" name="BYT_Adresa">
+            
+            <div class="row"><span class="label-text">Izba 1</span><div class="radio-group"><label><input type="radio" name="S_Izba1" value="OK" checked> OK</label><label><input type="radio" name="S_Izba1" value="NOK"> NOK</label></div><input type="text" name="P_Izba1" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Izba 2</span><div class="radio-group"><label><input type="radio" name="S_Izba2" value="OK" checked> OK</label><label><input type="radio" name="S_Izba2" value="NOK"> NOK</label></div><input type="text" name="P_Izba2" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Izba 3</span><div class="radio-group"><label><input type="radio" name="S_Izba3" value="OK" checked> OK</label><label><input type="radio" name="S_Izba3" value="NOK"> NOK</label></div><input type="text" name="P_Izba3" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Izba 4</span><div class="radio-group"><label><input type="radio" name="S_Izba4" value="OK" checked> OK</label><label><input type="radio" name="S_Izba4" value="NOK"> NOK</label></div><input type="text" name="P_Izba4" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Izba 5</span><div class="radio-group"><label><input type="radio" name="S_Izba5" value="OK" checked> OK</label><label><input type="radio" name="S_Izba5" value="NOK"> NOK</label></div><input type="text" name="P_Izba5" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Kuchyňa</span><div class="radio-group"><label><input type="radio" name="S_Kuch" value="OK" checked> OK</label><label><input type="radio" name="S_Kuch" value="NOK"> NOK</label></div><input type="text" name="P_Kuch" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Kúpeľňa</span><div class="radio-group"><label><input type="radio" name="S_Kup" value="OK" checked> OK</label><label><input type="radio" name="S_Kup" value="NOK"> NOK</label></div><input type="text" name="P_Kup" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">WC</span><div class="radio-group"><label><input type="radio" name="S_WC" value="OK" checked> OK</label><label><input type="radio" name="S_WC" value="NOK"> NOK</label></div><input type="text" name="P_WC" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Chodba</span><div class="radio-group"><label><input type="radio" name="S_Chod" value="OK" checked> OK</label><label><input type="radio" name="S_Chod" value="NOK"> NOK</label></div><input type="text" name="P_Chod" placeholder="Poznámka"></div>
+
+            <label style="display:block; margin-top:15px;"><b>Fotky bytu (max 5):</b></label>
+            <div class="photo-box">1. <input type="file" name="byt_foto_1" accept="image/*"></div>
+            <div class="photo-box">2. <input type="file" name="byt_foto_2" accept="image/*"></div>
+            <div class="photo-box">3. <input type="file" name="byt_foto_3" accept="image/*"></div>
+            <div class="photo-box">4. <input type="file" name="byt_foto_4" accept="image/*"></div>
+            <div class="photo-box">5. <input type="file" name="byt_foto_5" accept="image/*"></div>
+        </div>
+
+        <div id="blok_auto" class="hidden">
+            <h3>KONTROLA VOZIDLA</h3>
+            <label>ŠPZ:</label> <input type="text" name="AUTO_SPZ">
+            <label>Stav KM:</label> <input type="text" name="AUTO_KM">
+            
+            <div class="row"><span class="label-text">Motor a kvapaliny</span><div class="radio-group"><label><input type="radio" name="S_Mot" value="OK" checked> OK</label><label><input type="radio" name="S_Mot" value="NOK"> NOK</label></div><input type="text" name="P_Mot" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Brzdy</span><div class="radio-group"><label><input type="radio" name="S_Brz" value="OK" checked> OK</label><label><input type="radio" name="S_Brz" value="NOK"> NOK</label></div><input type="text" name="P_Brz" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Pneumatiky</span><div class="radio-group"><label><input type="radio" name="S_Pne" value="OK" checked> OK</label><label><input type="radio" name="S_Pne" value="NOK"> NOK</label></div><input type="text" name="P_Pne" placeholder="Poznámka"></div>
+            <div class="row"><span class="label-text">Interiér</span><div class="radio-group"><label><input type="radio" name="S_Int" value="OK" checked> OK</label><label><input type="radio" name="S_Int" value="NOK"> NOK</label></div><input type="text" name="P_Int" placeholder="Poznámka"></div>
+
+            <label style="display:block; margin-top:15px;"><b>Fotky auta (max 5):</b></label>
+            <div class="photo-box">1. <input type="file" name="auto_foto_1" accept="image/*"></div>
+            <div class="photo-box">2. <input type="file" name="auto_foto_2" accept="image/*"></div>
+            <div class="photo-box">3. <input type="file" name="auto_foto_3" accept="image/*"></div>
+            <div class="photo-box">4. <input type="file" name="auto_foto_4" accept="image/*"></div>
+            <div class="photo-box">5. <input type="file" name="auto_foto_5" accept="image/*"></div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">ODOSLAŤ DO GOOGLE TABUĽKY</button>
+    </form>
+</div>
+
+<script>
+// SEM VLOŽTE VAŠU URL Z GOOGLE APPS SCRIPTU
+const VAR_MOJA_URL = "https://script.google.com/macros/s/AKfycbw9WbEeMQIj3SV9DRQBnt9X63f6VeJrIyvUQ2cTeU05Fs5JHO7TZogZc1OqqPalCZxf/exec";
+
+function prepni() {
+    var v = document.getElementById("menu").value;
+    var b = document.getElementById("blok_byt");
+    var a = document.getElementById("blok_auto");
+    b.style.display = (v === "BYT") ? "block" : "none";
+    a.style.display = (v === "AUTO") ? "block" : "none";
+    
+    // Deaktivácia polí, aby sa neodosielali prázdne sekcie
+    Array.from(b.querySelectorAll('input, select')).forEach(el => el.disabled = (v !== "BYT"));
+    Array.from(a.querySelectorAll('input, select')).forEach(el => el.disabled = (v !== "AUTO"));
+}
+
+document.getElementById('protokolForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerText = "Odosielam dáta a fotky...";
+
+    const formData = new FormData(this);
+    const obj = {};
+    
+    for (const [key, value] of formData.entries()) {
+        if (value instanceof File && value.name) {
+            obj[key] = await toBase64(value);
+        } else {
+            obj[key] = value;
+        }
+    }
+
+    fetch(VAR_MOJA_URL, {
+        method: 'POST',
+        body: JSON.stringify(obj),
+        mode: 'no-cors' // Google Apps Script vyžaduje no-cors pre priame POSTy z iných domén
+    })
+    .then(() => {
+        alert("Protokol bol úspešne odoslaný do tabuľky!");
+        this.reset();
+        btn.disabled = false;
+        btn.innerText = "ODOSLAŤ DO GOOGLE TABUĽKY";
+        prepni();
+    })
+    .catch(err => {
+        alert("Chyba pri odosielaní: " + err);
+        btn.disabled = false;
+        btn.innerText = "ODOSLAŤ DO GOOGLE TABUĽKY";
+    });
+});
+
+const toBase64 = file => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = error => reject(error);
+});
+</script>
+
+</body>
+</html>
